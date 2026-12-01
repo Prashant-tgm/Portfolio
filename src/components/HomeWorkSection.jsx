@@ -51,7 +51,6 @@ export function HomeWorkSection({ featuredProjects = [] }) {
         <FadeIn>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading
-              eyebrow="03 // SELECTED WORK"
               title={
                 <>
                   Proof built through{" "}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="pGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB067" />
+      <stop offset="0.55" stop-color="#FF6B1A" />
+      <stop offset="1" stop-color="#D94400" />
+    </linearGradient>
+    <linearGradient id="pStem" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#FF6B1A" />
+      <stop offset="1" stop-color="#D94400" />
+    </linearGradient>
+    <linearGradient id="pSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF6B1A" />
+      <stop offset="1" stop-color="#D94400" />
+    </linearGradient>
+    <linearGradient id="pLow" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D94400" />
+      <stop offset="1" stop-color="#FF6B1A" />
+    </linearGradient>
+  </defs>
+
+  <rect width="120" height="120" rx="26" fill="#0B0A09" />
+
+  <g stroke-linejoin="round" transform="translate(60 60) scale(0.92) translate(-60 -60)">
+    <polygon fill="url(#pStem)" points="28,26.9 54.2,39.5 54.2,91.6 28.4,105.3" />
+    <polygon fill="url(#pGrad)" points="28,26.9 51.9,14 93.4,36.2 75,52.1 54.2,39.5" />
+    <polygon fill="url(#pSide)" points="93.4,36.2 93.4,61 75,52.1" />
+    <polygon fill="url(#pLow)" points="54.2,65 75,52.1 93.4,61 54.2,83.8" />
+    <path d="M28 26.9 L54.2 39.5 M75 52.1 L93.4 61" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="0.9" fill="none" />
+  </g>
+</svg>

@@ -168,7 +168,186 @@
   to { box-shadow: 0 8px 24px color-mix(in srgb, var(--brand) 8%, transparent); }
 }
 
+/* ===== Prashant Animated Logo ===== */
+.p-logo {
+  --c-main: #0B0A09;        /* wordmark (light header) */
+  --c-accent: #FF6B1A;      /* underscore, </> icon */
+  --c-p1: #FFB067;          /* P gradient light */
+  --c-p2: #FF6B1A;          /* P gradient mid */
+  --c-p3: #D94400;          /* P gradient dark */
+  --c-sub: #626262;         /* tagline (light header) */
+  --c-ring: #E06500;        /* orbit ring + trail (light header) */
+  --c-ring-head: #FF6B1A;   /* comet head (light header) */
+  --c-divider: #D6D3CE;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  font-size: 6px;
+  line-height: 1;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.2em 0.25em;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dark .p-logo {
+  --c-main: #FFFFFF;        /* wordmark (dark header) */
+  --c-accent: #FF6B1A;      /* underscore, </> icon */
+  --c-p1: #FFB067;          /* P gradient light */
+  --c-p2: #FF6B1A;          /* P gradient mid */
+  --c-p3: #D94400;          /* P gradient dark */
+  --c-sub: #A79D94;         /* tagline */
+  --c-ring: #FFC94D;        /* orbit ring + trail: warm gold */
+  --c-ring-head: #FFF4D6;   /* hot comet head */
+  --c-divider: #3A3029;
+}
+
+.p-logo,
+.p-logo * {
+  transition: color 0.45s ease, fill 0.45s ease, stroke 0.45s ease,
+    stop-color 0.45s ease, background-color 0.45s ease;
+}
+
+.p-logo:hover,
+.p-logo:focus-visible,
+.p-logo:active,
+.p-logo.is-on {
+  --c-main: #FF6B1A;
+  --c-accent: #0B0A09;
+  --c-p1: #4A443F;
+  --c-p2: #1E1C1A;
+  --c-p3: #0B0A09;
+  --c-sub: #D94400;
+  --c-ring: #FF6B1A;
+  --c-ring-head: #FFB067;
+}
+
+.dark .p-logo:hover,
+.dark .p-logo:focus-visible,
+.dark .p-logo:active,
+.dark .p-logo.is-on {
+  --c-main: #FF6B1A;
+  --c-accent: #FFFFFF;
+  --c-p1: #FFFFFF;
+  --c-p2: #F1ECE7;
+  --c-p3: #BDB3AA;
+  --c-sub: #FFB067;
+  --c-ring: #FF6B1A;
+  --c-ring-head: #FFD2A8;
+}
+
+.p-logo:focus-visible {
+  outline: 2px solid #FF6B1A;
+  outline-offset: 4px;
+}
+
+.p-logo .p-mark {
+  width: 7.4em;
+  height: 7.4em;
+  flex: none;
+  overflow: visible;
+  color: var(--c-ring);
+}
+
+.p-logo .p-mark .s1 { stop-color: var(--c-p1); }
+.p-logo .p-mark .s2 { stop-color: var(--c-p2); }
+.p-logo .p-mark .s3 { stop-color: var(--c-p3); }
+
+.p-logo .p-divider {
+  width: 1px;
+  align-self: stretch;
+  margin: 0.6em 0;
+  background: linear-gradient(transparent, var(--c-divider) 20%, var(--c-divider) 80%, transparent);
+}
+
+.p-logo .p-text {
+  display: grid;
+  gap: 0.55em;
+}
+
+.p-logo .p-name {
+  font-family: var(--font-poppins), "Poppins", "Segoe UI", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 3.6em;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--c-main);
+  white-space: nowrap;
+}
+
+.p-logo .p-caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.1em;
+  margin-left: 0.06em;
+  background: var(--c-accent);
+  vertical-align: baseline;
+  animation: p-blink 1.05s steps(1, end) infinite;
+}
+
+.p-logo .p-sub {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  padding-left: 0.15em;
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-weight: 500;
+  font-size: 0.95em;
+  line-height: 1;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--c-sub);
+  white-space: nowrap;
+}
+
+.p-logo .p-sub i {
+  font-style: normal;
+  letter-spacing: 0;
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
+/* Navbar responsive sizing: compact on mobile, proportional on tablet, full on desktop */
+.p-logo--nav {
+  font-size: 5.8px;
+}
+
+@media (max-width: 639px) {
+  .p-logo--nav .p-sub {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .p-logo--nav {
+    font-size: 5.5px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .p-logo--nav {
+    font-size: 6.5px;
+  }
+}
+
+.p-logo--footer {
+  font-size: 5.5px;
+}
+
+@keyframes p-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .p-logo .p-caret {
+    animation: none;
+  }
   html {
     scroll-behavior: auto !important;
   }

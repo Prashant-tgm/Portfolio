@@ -54,5 +54,5 @@ export const profile = {
   },
 
   // Resume PDF — place the file at public/resume.pdf and set this path.
-  resumePath: "/public/Resume.pdf" // set to null if no resume is ready yet
+  resumePath: "/resume.pdf" // set to null if no resume is ready yet
 };

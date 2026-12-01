@@ -54,7 +54,12 @@ const SITE_PAGES = [
   { href: "/contact", label: "Full Contact Page", icon: Mail, keywords: "message inquiry form" },
 ];
 
-export function CommandPalette({ profile, projects = [], resumePath = null }) {
+export function CommandPalette({
+  profile,
+  projects = [],
+  resumePath = null,
+  showTrigger = false,
+}) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const pathname = usePathname();
@@ -125,18 +130,20 @@ export function CommandPalette({ profile, projects = [], resumePath = null }) {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Open quick navigation menu (Ctrl+K or Command+K)"
-        className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-border bg-muted/60 px-2.5 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:border-foreground/25 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <Search className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>Jump</span>
-        <kbd className="rounded border border-border bg-background px-1.5 py-0.5 text-[10px] leading-none text-muted-foreground">
-          ⌘K
-        </kbd>
-      </button>
+      {showTrigger && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open quick navigation menu (Ctrl+K or Command+K)"
+          className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-border bg-muted/60 px-2.5 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:border-foreground/25 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <Search className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="hidden lg:inline">Jump</span>
+          <kbd className="rounded border border-border bg-background px-1.5 py-0.5 text-[10px] leading-none text-muted-foreground">
+            ⌘K
+          </kbd>
+        </button>
+      )}
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent

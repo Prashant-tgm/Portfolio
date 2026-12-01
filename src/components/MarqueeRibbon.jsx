@@ -1,10 +1,12 @@
 const DEFAULT_ITEMS = [
-  "Applied AI & Computer Vision",
-  "IIT Roorkee · Mechanical Engineering '28",
-  "Predictive Market Modelling",
-  "End-to-End Software Systems",
-  "Kinematic Optimization",
-  "Competitive Programming & Problem Solving",
+  "Technology & Innovation",
+  "Software Development",
+  "Artificial Intelligence",
+  "Engineering Research",
+  "Problem Solving",
+  "System Design",
+  "Algorithmic Thinking",
+  "Emerging Technologies",
 ];
 
 /**

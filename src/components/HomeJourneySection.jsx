@@ -80,7 +80,6 @@ export function HomeJourneySection({ profile }) {
         <FadeIn>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading
-              eyebrow="05 // JOURNEY & PROFILES"
               title={
                 <>
                   Milestones &amp;{" "}

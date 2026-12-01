@@ -119,7 +119,7 @@ export function HeroSection({
             className="flex flex-col gap-5 lg:col-span-7"
             {...motionContainerProps}
           >
-            {/* Status badge */}
+            {/* Status badge
             <motion.div {...motionItemProps} className="w-fit">
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 font-mono text-xs text-muted-foreground shadow-2xs">
                 <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -136,7 +136,7 @@ export function HeroSection({
                     }`}
                 </span>
               </div>
-            </motion.div>
+            </motion.div> */}
 
             {/* Mixed Geist + Instrument Serif italic display headline */}
             <motion.div className="space-y-3" {...motionItemProps}>
@@ -168,7 +168,7 @@ export function HeroSection({
             )}
 
             {/* Interactive 3-Lens Focus Switcher (Motion Primitives shared layoutId pill) */}
-            <motion.div
+            {/* <motion.div
               className="mt-1 rounded-2xl border border-border bg-card/90 p-3.5 shadow-2xs"
               {...motionItemProps}
             >
@@ -233,7 +233,7 @@ export function HeroSection({
                   </motion.div>
                 </AnimatePresence>
               </div>
-            </motion.div>
+            </motion.div> */}
 
             {/* Primary CTA Hierarchy + Utility Links */}
             <motion.div
@@ -293,7 +293,7 @@ export function HeroSection({
                     <LinkedInIcon className="h-4 w-4" />
                   </a>
                 )}
-                {!isPlaceholder(profile?.socialLinks?.instagram) && (
+                {/* {!isPlaceholder(profile?.socialLinks?.instagram) && (
                   <a
                     href={profile.socialLinks.instagram}
                     target="_blank"
@@ -303,7 +303,7 @@ export function HeroSection({
                   >
                     <InstagramIcon className="h-4 w-4" />
                   </a>
-                )}
+                )} */}
               </div>
             </motion.div>
           </motion.div>
@@ -339,10 +339,10 @@ export function HeroSection({
                     </div>
                   )}
 
-                  {/* Field badge inside frame */}
+                  {/* Field badge inside frame
                   <div className="absolute left-3.5 top-3.5 rounded-full border border-white/25 bg-black/55 px-3 py-1 font-mono text-[11px] tracking-wider text-white backdrop-blur-md">
-                    01 // BUILDER PROFILE
-                  </div>
+                    //01 //BUILDER PROFILE
+                  </div> */}
                 </div>
 
                 {/* Card telemetry strip */}
@@ -402,9 +402,9 @@ export function HeroSection({
               aria-hidden="true"
             />
           </button>
-          <span className="hidden sm:inline">
+          {/* <span className="hidden sm:inline">
             Press <kbd className="rounded border border-border bg-muted px-1 py-0.5 text-[10px]">⌘K</kbd> anytime to jump
-          </span>
+          </span> */}
         </div>
       </Container>
     </section>

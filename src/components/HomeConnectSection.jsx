@@ -8,7 +8,7 @@ import { Container } from "@/components/Container";
 import { SectionHeading } from "@/components/SectionHeading";
 import { FadeIn } from "@/components/FadeIn";
 import { ContactFormBlock } from "@/components/ContactFormBlock";
-import { InstagramIcon, LinkedInIcon } from "@/components/icons/BrandIcons";
+import { LinkedInIcon } from "@/components/icons/BrandIcons";
 import { isPlaceholder } from "@/lib/format";
 
 /**
@@ -20,7 +20,6 @@ export function HomeConnectSection({ profile, formspreeId }) {
 
   const hasEmail = !isPlaceholder(profile?.email);
   const hasLinkedIn = !isPlaceholder(profile?.socialLinks?.linkedin);
-  const hasInstagram = !isPlaceholder(profile?.socialLinks?.instagram);
 
   const handleCopyEmail = async () => {
     if (!hasEmail || typeof navigator === "undefined" || !navigator.clipboard) return;
@@ -45,7 +44,6 @@ export function HomeConnectSection({ profile, formspreeId }) {
         <FadeIn>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading
-              eyebrow="06 // LET'S CONNECT"
               title={
                 <>
                   Let&apos;s build something{" "}
@@ -106,7 +104,7 @@ export function HomeConnectSection({ profile, formspreeId }) {
                 </div>
               )}
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              <div className="grid grid-cols-1 gap-3">
                 {hasLinkedIn && (
                   <a
                     href={profile.socialLinks.linkedin}
@@ -124,30 +122,6 @@ export function HomeConnectSection({ profile, formspreeId }) {
                         </p>
                         <p className="text-xs text-muted-foreground">
                           Connect professionally
-                        </p>
-                      </div>
-                    </div>
-                    <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-brand" aria-hidden="true" />
-                  </a>
-                )}
-
-                {hasInstagram && (
-                  <a
-                    href={profile.socialLinks.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between rounded-2xl border border-border bg-card px-5 py-4 transition-colors hover:border-brand/50"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="flex size-9 items-center justify-center rounded-lg bg-muted text-foreground transition-colors group-hover:text-brand">
-                        <InstagramIcon className="h-4 w-4" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-semibold text-foreground group-hover:text-brand transition-colors">
-                          Instagram
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          Say hello casually
                         </p>
                       </div>
                     </div>

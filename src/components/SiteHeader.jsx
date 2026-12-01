@@ -8,6 +8,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { MobileNavigation } from "@/components/MobileNavigation";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { CommandPalette } from "@/components/CommandPalette";
+import { PrashantLogo } from "@/components/PrashantLogo";
 import { profile } from "@/data/profile";
 import { isPlaceholder } from "@/lib/format";
 
@@ -28,21 +29,13 @@ export function SiteHeader({ resumePath = null, projects = [] }) {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Wordmark */}
-        <Link
-          href="/"
-          className="flex items-center gap-2 font-semibold tracking-tight text-foreground transition-colors hover:text-brand"
-        >
-          <span>{profile.name}</span>
-          <span className="hidden font-mono text-[11px] font-normal text-muted-foreground lg:inline">
-            / IITR &apos;28
-          </span>
-        </Link>
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+        {/* Animated Brand Logo */}
+        <PrashantLogo href="/" className="p-logo--nav" />
 
         {/* Desktop navigation */}
         <nav
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-0.5 md:flex lg:gap-1"
           aria-label="Main navigation"
         >
           {NAV_LINKS.map((link) => {
@@ -54,7 +47,7 @@ export function SiteHeader({ resumePath = null, projects = [] }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                className={`rounded-md px-2 py-1.5 text-[13px] font-medium transition-colors lg:px-3 lg:text-sm ${
                   isActive
                     ? "bg-muted text-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -67,11 +60,12 @@ export function SiteHeader({ resumePath = null, projects = [] }) {
         </nav>
 
         {/* Right controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <CommandPalette
             profile={profile}
             projects={projects}
             resumePath={hasResume ? resumePath : null}
+            showTrigger={false}
           />
 
           <ThemeToggle />
@@ -81,10 +75,11 @@ export function SiteHeader({ resumePath = null, projects = [] }) {
               href={resumePath}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted md:inline-flex lg:px-3"
             >
               <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-              Resume
+              <span className="hidden lg:inline">Resume</span>
+              <span className="sr-only lg:hidden">Resume</span>
             </a>
           )}
 

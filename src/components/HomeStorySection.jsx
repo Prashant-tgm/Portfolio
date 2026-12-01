@@ -40,7 +40,6 @@ export function HomeStorySection({ profile }) {
     >
       <Container>
         <SectionHeading
-          eyebrow="02 // THE PERSON"
           title={
             <>
               Mechanical intuition meets{" "}

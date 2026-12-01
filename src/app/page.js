@@ -14,7 +14,7 @@ import {
 } from "@/lib/data";
 
 export const metadata = {
-  title: "Home",
+  title: "Prashant",
   description:
     "Prashant Jatav — AI/ML Engineer & Software Developer at IIT Roorkee. Explore practical AI systems, engineering software, and research case studies.",
 };

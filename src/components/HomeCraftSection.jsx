@@ -57,7 +57,6 @@ export function HomeCraftSection() {
         <FadeIn>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading
-              eyebrow="04 // HOW I BUILD"
               title={
                 <>
                   Capabilities backed by{" "}

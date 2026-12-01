@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { GitHubIcon, LinkedInIcon, InstagramIcon } from "@/components/icons/BrandIcons";
+import { GitHubIcon, LinkedInIcon } from "@/components/icons/BrandIcons";
+import { PrashantLogo } from "@/components/PrashantLogo";
 import { profile } from "@/data/profile";
 
 const SOCIAL_CONFIG = [
   { key: "github",    Icon: GitHubIcon,    label: "GitHub" },
   { key: "linkedin",  Icon: LinkedInIcon,  label: "LinkedIn" },
-  { key: "instagram", Icon: InstagramIcon, label: "Instagram" },
 ];
 
 const QUICK_NAV = [
@@ -47,15 +47,7 @@ export async function SiteFooter() {
 
           {/* Col 1: Brand / identity */}
           <div className="flex flex-col gap-4">
-            <Link
-              href="/"
-              className="inline-flex w-fit items-baseline gap-1.5 font-semibold tracking-tight text-foreground transition-colors hover:text-brand"
-            >
-              {name}
-              <span className="font-mono text-[11px] font-normal text-muted-foreground">
-                / IITR&apos;28
-              </span>
-            </Link>
+            <PrashantLogo href="/" variant="compact" className="p-logo--footer w-fit" />
             <p className="max-w-[28ch] text-sm leading-relaxed text-muted-foreground">
               {education?.program && `${education.program} · `}
               {education?.institution || "IIT Roorkee"} — building practical AI systems &amp; software tools.
@@ -139,9 +131,6 @@ export async function SiteFooter() {
               {name}
             </Link>
             {" "}· All rights reserved.
-          </p>
-          <p className="font-mono">
-            Built with Next.js · Tailwind CSS · shadcn/ui
           </p>
         </div>
       </div>
