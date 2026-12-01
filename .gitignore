@@ -30,12 +30,19 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (keep template tracked)
 .env*
+!.env.example
 
 # vercel
 .vercel
 
-# typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local tooling & internal docs (not to be exposed)
+AGENTS.md
+.graph-it/
+graphit.architecture.json
+WHERE_TO_PUT_WHAT.md
+

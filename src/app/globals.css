@@ -1,26 +1,182 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-heading: var(--font-geist-sans), system-ui, sans-serif;
+
+  /* Portfolio brand & surface tokens */
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-surface: var(--surface);
+  --color-surface-band: var(--surface-band);
+  --color-text-muted: var(--text-muted);
+
+  /* Container width */
+  --container-content: 1200px;
+
+  /* shadcn/ui tokens */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --animate-marquee: marquee var(--duration, 38s) linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #FAFAF8;
+  --foreground: #171717;
+  --surface: #FFFFFF;
+  --surface-band: #F4F3EE;
+  --text-muted: #626262;
+  --brand: #C65D2E;
+  --brand-hover: #A84922;
+  --brand-foreground: #FFFFFF;
+
+  --card: #FFFFFF;
+  --card-foreground: #171717;
+  --popover: #FFFFFF;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #FAFAF8;
+  --secondary: #F3F2EF;
+  --secondary-foreground: #171717;
+  --muted: #F3F2EF;
+  --muted-foreground: #626262;
+  --accent: #F3F2EF;
+  --accent-foreground: #171717;
+  --destructive: #DC2626;
+  --border: #E7E5E4;
+  --input: #E7E5E4;
+  --ring: #C65D2E;
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: #111315;
+  --foreground: #F4F4F2;
+  --surface: #1A1D20;
+  --surface-band: #16191D;
+  --text-muted: #A1A1AA;
+  --brand: #E07343;
+  --brand-hover: #C65D2E;
+  --brand-foreground: #111315;
+
+  --card: #1A1D20;
+  --card-foreground: #F4F4F2;
+  --popover: #1A1D20;
+  --popover-foreground: #F4F4F2;
+  --primary: #F4F4F2;
+  --primary-foreground: #111315;
+  --secondary: #24282C;
+  --secondary-foreground: #F4F4F2;
+  --muted: #24282C;
+  --muted-foreground: #A1A1AA;
+  --accent: #24282C;
+  --accent-foreground: #F4F4F2;
+  --destructive: #EF4444;
+  --border: #2A2E33;
+  --input: #2A2E33;
+  --ring: #E07343;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    /* Offset anchor scrolling for sticky 64px header */
+    scroll-padding-top: 80px;
+  }
+  /* Visible focus ring — appears only on keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+  /* Brand selection highlight */
+  ::selection {
+    background-color: color-mix(in srgb, var(--brand) 20%, transparent);
+    color: var(--foreground);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Quiet dot-grid atelier backdrop (pure CSS, zero runtime cost) */
+.atelier-grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) 11%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap, 1.5rem)));
+  }
+}
+
+/* Shimmer sweep — used on skeleton loaders and status pill glow */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* Ping variant: brand-coloured pulse ring for live/active indicator dots */
+@keyframes brand-ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Subtle card hover lift — GPU transform only, no layout repaint */
+@keyframes card-lift {
+  to { box-shadow: 0 8px 24px color-mix(in srgb, var(--brand) 8%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
