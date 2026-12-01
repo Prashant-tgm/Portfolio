@@ -284,4 +284,8 @@ Detailed planning and implementation references are maintained in the `docs/` di
 
 *Turning ideas into practical solutions.*
 
+<<<<<<< HEAD
 </div>
+=======
+</div>
+>>>>>>> 23653ab96870fe5b145a3a7c9973c3bb27ff5af2
