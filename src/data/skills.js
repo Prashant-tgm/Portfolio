@@ -6,10 +6,10 @@ export const skillGroups = [
   {
     title: "Programming Languages",
     skills: [
-      { name: "Python",       evidenceProjects: ["eventlens", "nifty50-investment-intelligence", "frugal-agrokart"] },
-      { name: "C++",          evidenceProjects: ["steering-geometry-optimization"] },
-      { name: "JavaScript",   evidenceProjects: ["frugal-agrokart", "eventlens"] },
-      { name: "SQL",          evidenceProjects: ["frugal-agrokart"] },
+      { name: "Python",       evidenceProjects: ["eventlens", "nifty50-investment-intelligence"] },
+      { name: "C++",          evidenceProjects: ["DSA"] },
+      { name: "JavaScript",   evidenceProjects: ["Portfolio", "eventlens"] },
+      { name: "SQL",          evidenceProjects: ["eventlens"] },
       { name: "MATLAB",       evidenceProjects: ["steering-geometry-optimization"] },
     ],
   },
