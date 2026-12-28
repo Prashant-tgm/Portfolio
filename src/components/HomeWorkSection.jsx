@@ -43,17 +43,22 @@ function TechTagList({ technologies = [], max = 3 }) {
   const extraCount = technologies.length - visible.length;
 
   return (
-    <div className="flex flex-wrap gap-1.5">
-      {visible.map((tech) => (
-        <Badge key={tech} variant="secondary" className="font-mono text-xs">
-          {tech}
-        </Badge>
-      ))}
-      {extraCount > 0 && (
-        <Badge variant="secondary" className="font-mono text-xs">
-          +{extraCount}
-        </Badge>
-      )}
+    <div className="flex flex-col gap-2 pt-1">
+      <span className="font-mono text-[11px] font-medium uppercase tracking-widest text-muted-foreground">
+        Tech Stack
+      </span>
+      <div className="flex flex-wrap gap-1.5">
+        {visible.map((tech) => (
+          <Badge key={tech} variant="secondary" className="font-mono text-xs">
+            {tech}
+          </Badge>
+        ))}
+        {extraCount > 0 && (
+          <Badge variant="secondary" className="font-mono text-xs">
+            +{extraCount}
+          </Badge>
+        )}
+      </div>
     </div>
   );
 }

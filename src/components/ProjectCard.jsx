@@ -94,19 +94,24 @@ export function ProjectCard({ project }) {
           </p>
         )}
 
-        {/* Tech tags */}
+        {/* Tech Stack */}
         {visibleTags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mt-auto pt-1">
-            {visibleTags.map((tech) => (
-              <Badge key={tech} variant="secondary" className="text-xs font-mono">
-                {tech}
-              </Badge>
-            ))}
-            {extraCount > 0 && (
-              <Badge variant="secondary" className="text-xs font-mono">
-                +{extraCount}
-              </Badge>
-            )}
+          <div className="mt-auto flex flex-col gap-2 pt-2">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-widest text-muted-foreground">
+              Tech Stack
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {visibleTags.map((tech) => (
+                <Badge key={tech} variant="secondary" className="text-xs font-mono">
+                  {tech}
+                </Badge>
+              ))}
+              {extraCount > 0 && (
+                <Badge variant="secondary" className="text-xs font-mono">
+                  +{extraCount}
+                </Badge>
+              )}
+            </div>
           </div>
         )}
       </div>
