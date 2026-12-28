@@ -197,26 +197,6 @@ The repository uses Git for version control and Vercel for deployment.
        PUBLIC PORTFOLIO
 ```
 
-### Git workflow
-
-```bash
-# Check changes
-git status
-
-# Stage changes
-git add .
-
-# Commit changes
-git commit -m "feat: update portfolio projects"
-
-# Push to GitHub
-git push origin main
-```
-
-Changes pushed to the connected production branch trigger an automatic Vercel deployment.
-
----
-
 ## 🎨 Design Principles
 
 The interface will follow these principles:
@@ -265,17 +245,6 @@ Detailed planning and implementation references are maintained in the `docs/` di
 
 ---
 
-## 🔐 Security & Repository Notes
-
-- This repository is private; the deployed website is public.
-- Never commit API keys, passwords or private credentials.
-- Keep environment variables in `.env.local`.
-- Do not expose confidential documents or personal information through public website assets.
-- Commit `package.json`, `package-lock.json` and project configuration files.
-- Keep project claims and published content accurate and verifiable.
-
----
-
 <div align="center">
 
 ### Built with curiosity. Driven by engineering.
@@ -283,9 +252,3 @@ Detailed planning and implementation references are maintained in the `docs/` di
 **Personal Portfolio · 2026**
 
 *Turning ideas into practical solutions.*
-
-<<<<<<< HEAD
-</div>
-=======
-</div>
->>>>>>> 23653ab96870fe5b145a3a7c9973c3bb27ff5af2
