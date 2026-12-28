@@ -207,7 +207,6 @@ Detailed planning and implementation references are maintained in the `docs/` di
 | `ROADMAP.md` | Development plan |
 | `LAUNCH_CHECKLIST.md` | Pre-launch verification |
 
-<<<<<<< HEAD
 ---
 
 <div align="center">
@@ -217,8 +216,5 @@ Detailed planning and implementation references are maintained in the `docs/` di
 **Personal Portfolio · 2026**
 
 *Turning ideas into practical solutions.*
-=======
-<div align="center">
 
-### Built with curiosity. Driven by engineering.
->>>>>>> 34ffe766208d1ef5ae74b5e0284edff07a7921e8
+</div>
