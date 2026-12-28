@@ -2,6 +2,9 @@
 // Content is placeholder — owner has full details and will update each field before final launch.
 // Fields marked [PLACEHOLDER] should be replaced with real, verified content.
 // Never publish unsupported metrics, results or contribution claims.
+// Keep `technologies` focused on the core stack shown on cards and quick facts.
+// Dynamic groups in `src/data/skills.js` derive evidence links from `technologies`
+// (and an optional `tools` array if added); algorithms/models belong in the overview or approach.
 
 export const projects = [
   {
@@ -19,7 +22,14 @@ export const projects = [
     role: "i designed pipeline from photo upload to retrival using selfie by guests.",
     collaboration: "Individual Project",
     technologies: [
-      "Python", "Streamlit", "FastAPI", "PostgreSQL", "pgvector", "Redis", "scikit-learn","celery","RetinaFace", "ArcFace", "DBSCAN"
+      "Python",
+      "Streamlit",
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector",
+      "Redis",
+      "Celery",
+      "scikit-learn",
     ],
     coverImage: null, // { src: "/images/projects/eventlens/cover.webp", alt: "...", caption: "..." }
     gallery: [],
@@ -37,7 +47,7 @@ export const projects = [
       myContribution:
         "[PLACEHOLDER — What did you personally design, implement, test or analyse?]",
       approach:
-        "[PLACEHOLDER — High-level approach: how did you tackle the problem?]",
+        "End-to-end photo upload to guest selfie-retrieval pipeline combining RetinaFace, ArcFace, and DBSCAN for visual analysis and clustering.", // [PLACEHOLDER — expand with verified implementation rationale]
       architecture:
         "[PLACEHOLDER — Key components, data flow, model choices and reasons for important decisions.]",
       architectureImage: null,
