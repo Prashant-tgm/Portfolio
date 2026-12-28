@@ -6,6 +6,7 @@ import {
   Poppins,
 } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LenisProvider } from "@/components/LenisProvider";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -92,6 +93,7 @@ export default function RootLayout({ children }) {
             <SonnerToaster />
           </LenisProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
