@@ -134,10 +134,97 @@ export function getProjectCategories() {
   return Array.from(categories);
 }
 
+function normalizeTechKey(value) {
+  return String(value || "").trim().toLowerCase();
+}
+
+function buildTechEvidenceIndex(publishedProjects) {
+  const index = new Map();
+  for (const project of publishedProjects) {
+    const entries = [
+      ...(Array.isArray(project.technologies) ? project.technologies : []),
+      ...(Array.isArray(project.tools) ? project.tools : []),
+    ];
+    if (entries.length === 0) continue;
+
+    const seenInProject = new Set();
+    for (const rawTech of entries) {
+      const key = normalizeTechKey(rawTech);
+      if (!key || seenInProject.has(key)) continue;
+      seenInProject.add(key);
+      if (!index.has(key)) {
+        index.set(key, []);
+      }
+      index.get(key).push(project.slug);
+    }
+  }
+  return index;
+}
+
 export function getSkillGroups() {
-  return skillGroups.filter(
-    (group) => Array.isArray(group.skills) && group.skills.length > 0
-  );
+  const published = getPublishedProjects();
+  const publishedSlugs = new Set(published.map((project) => project.slug));
+  const techEvidence = buildTechEvidenceIndex(published);
+
+  return skillGroups
+    .map((group) => {
+      const rawSkills = Array.isArray(group.skills) ? group.skills : [];
+
+      if (group.dynamic === false) {
+        const staticSkills = rawSkills
+          .map((skill) => {
+            const entry = typeof skill === "string" ? { name: skill } : skill;
+            const name = String(entry?.name || "").trim();
+            if (!name) return null;
+
+            const evidenceProjects = Array.isArray(entry.evidenceProjects)
+              ? Array.from(
+                  new Set(
+                    entry.evidenceProjects.filter((slug) =>
+                      publishedSlugs.has(slug)
+                    )
+                  )
+                )
+              : [];
+
+            return {
+              name,
+              ...(entry.note ? { note: entry.note } : {}),
+              evidenceProjects,
+            };
+          })
+          .filter(Boolean);
+        return { title: group.title, skills: staticSkills };
+      }
+
+      const resolvedSkills = rawSkills
+        .map((skill) => {
+          const entry = typeof skill === "string" ? { name: skill } : skill;
+          const name = String(entry?.name || "").trim();
+          if (!name) return null;
+
+          const keys = [name, ...(entry.aliases ?? [])]
+            .map(normalizeTechKey)
+            .filter(Boolean);
+
+          const evidenceSet = new Set();
+          for (const key of keys) {
+            for (const slug of techEvidence.get(key) ?? []) {
+              evidenceSet.add(slug);
+            }
+          }
+
+          return {
+            name,
+            ...(entry.note ? { note: entry.note } : {}),
+            evidenceProjects: Array.from(evidenceSet),
+          };
+        })
+        .filter((skill) => skill && skill.evidenceProjects.length > 0);
+
+      return { title: group.title, skills: resolvedSkills };
+    })
+    .filter((group) => group.skills.length > 0);
 }
 
 export function getPublishedExperience() {
