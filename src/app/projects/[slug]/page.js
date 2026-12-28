@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ExternalLink, FileText, Video } from "lucide-react";
 import { getAllPublishedSlugs, getProjectBySlug, getProfile } from "@/lib/data";
+import { isPlaceholder, stripPlaceholders } from "@/lib/format";
 import { Container } from "@/components/Container";
 import { Badge } from "@/components/ui/badge";
 import { ProjectQuickFacts } from "@/components/ProjectQuickFacts";
@@ -33,8 +34,6 @@ export async function generateMetadata({ params }) {
 }
 
 /* ── helpers ─────────────────────────────────────────────────── */
-
-const isPlaceholder = (val) => !val || String(val).startsWith("[");
 
 function CaseStudySection({ heading, content }) {
   if (isPlaceholder(content)) return null;
@@ -77,6 +76,8 @@ export default async function ProjectDetailPage({ params }) {
     metrics = [],
     architectureImage,
   } = project;
+
+  const overviewText = stripPlaceholders(description);
 
   const hasLinks =
     links.github || links.demo || links.report || links.video;
@@ -160,6 +161,10 @@ export default async function ProjectDetailPage({ params }) {
 
           {/* ── Case study sections ───────────────────────────── */}
           <CaseStudySection
+            heading="Overview"
+            content={overviewText}
+          />
+          <CaseStudySection
             heading="Problem / Context"
             content={caseStudy.problem}
           />
@@ -172,7 +177,7 @@ export default async function ProjectDetailPage({ params }) {
             content={caseStudy.myContribution}
           />
           <CaseStudySection
-            heading="Approach"
+            heading="Proposed Solution / Approach"
             content={caseStudy.approach}
           />
 

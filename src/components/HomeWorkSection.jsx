@@ -37,6 +37,27 @@ function cleanProjectText(project) {
   return stripPlaceholders(project.description || "");
 }
 
+function TechTagList({ technologies = [], max = 3 }) {
+  if (!Array.isArray(technologies) || technologies.length === 0) return null;
+  const visible = technologies.slice(0, max);
+  const extraCount = technologies.length - visible.length;
+
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {visible.map((tech) => (
+        <Badge key={tech} variant="secondary" className="font-mono text-xs">
+          {tech}
+        </Badge>
+      ))}
+      {extraCount > 0 && (
+        <Badge variant="secondary" className="font-mono text-xs">
+          +{extraCount}
+        </Badge>
+      )}
+    </div>
+  );
+}
+
 export function HomeWorkSection({ featuredProjects = [] }) {
   if (featuredProjects.length === 0) return null;
 
@@ -101,6 +122,8 @@ export function HomeWorkSection({ featuredProjects = [] }) {
                     <p className="max-w-[58ch] text-base leading-relaxed text-muted-foreground">
                       {cleanProjectText(flagship)}
                     </p>
+
+                    <TechTagList technologies={flagship.technologies} max={4} />
 
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                       <Link
@@ -205,6 +228,8 @@ export function HomeWorkSection({ featuredProjects = [] }) {
                       {cleanProjectText(secondaryVisual)}
                     </p>
 
+                    <TechTagList technologies={secondaryVisual.technologies} max={3} />
+
                     <div className="pt-1">
                       <Link
                         href={`/projects/${secondaryVisual.slug}`}
@@ -251,6 +276,8 @@ export function HomeWorkSection({ featuredProjects = [] }) {
                         <p className="text-sm leading-relaxed text-muted-foreground">
                           {cleanProjectText(project)}
                         </p>
+
+                        <TechTagList technologies={project.technologies} max={3} />
                       </div>
 
                       <div className="border-t border-border/70 pt-4">
