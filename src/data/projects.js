@@ -35,9 +35,9 @@ export const projects = [
     gallery: [],
     links: {
       github: "https://github.com/Prashant-tgm/EventLens", // [PLACEHOLDER — public GitHub repo URL, or null if private]
-      demo:   null, // [PLACEHOLDER — live demo URL, or null]
+      demo: null, // [PLACEHOLDER — live demo URL, or null]
       report: null,
-      video:  null
+      video: null
     },
     caseStudy: {
       problem:
@@ -82,23 +82,23 @@ export const projects = [
     year: null, // [PLACEHOLDER]
     role: "[PLACEHOLDER — your exact contribution]",
     collaboration: "[PLACEHOLDER — Individual / Team]",
-    technologies: [], // [PLACEHOLDER]
+    technologies: ["Design Optimisation", "Solidworks", "Product Design"], // [PLACEHOLDER]
     coverImage: null,
     gallery: [],
     links: { github: null, demo: null, report: null, video: null },
     caseStudy: {
-      problem:        "[PLACEHOLDER]",
-      contextOrUser:  "[PLACEHOLDER]",
+      problem: "[PLACEHOLDER]",
+      contextOrUser: "[PLACEHOLDER]",
       myContribution: "[PLACEHOLDER]",
-      approach:       "[PLACEHOLDER]",
-      architecture:   "[PLACEHOLDER]",
+      approach: "[PLACEHOLDER]",
+      architecture: "[PLACEHOLDER]",
       architectureImage: null,
       implementation: "[PLACEHOLDER]",
-      evaluation:     "[PLACEHOLDER]",
-      results:        "[PLACEHOLDER]",
-      limitations:    "[PLACEHOLDER]",
-      learnings:      "[PLACEHOLDER]",
-      futureWork:     "[PLACEHOLDER]"
+      evaluation: "[PLACEHOLDER]",
+      results: "[PLACEHOLDER]",
+      limitations: "[PLACEHOLDER]",
+      learnings: "[PLACEHOLDER]",
+      futureWork: "[PLACEHOLDER]"
     },
     metrics: []
   },
@@ -122,18 +122,18 @@ export const projects = [
     gallery: [],
     links: { github: null, demo: null, report: null, video: null },
     caseStudy: {
-      problem:        "[PLACEHOLDER]",
-      contextOrUser:  "[PLACEHOLDER — Note: technical/educational research; not financial advice.]",
+      problem: "[PLACEHOLDER]",
+      contextOrUser: "[PLACEHOLDER — Note: technical/educational research; not financial advice.]",
       myContribution: "[PLACEHOLDER]",
-      approach:       "[PLACEHOLDER]",
-      architecture:   "[PLACEHOLDER]",
+      approach: "[PLACEHOLDER]",
+      architecture: "[PLACEHOLDER]",
       architectureImage: null,
       implementation: "[PLACEHOLDER]",
-      evaluation:     "[PLACEHOLDER — include dataset period, split and evaluation method]",
-      results:        "[PLACEHOLDER — verified numbers with context only]",
-      limitations:    "[PLACEHOLDER]",
-      learnings:      "[PLACEHOLDER]",
-      futureWork:     "[PLACEHOLDER]"
+      evaluation: "[PLACEHOLDER — include dataset period, split and evaluation method]",
+      results: "[PLACEHOLDER — verified numbers with context only]",
+      limitations: "[PLACEHOLDER]",
+      learnings: "[PLACEHOLDER]",
+      futureWork: "[PLACEHOLDER]"
     },
     metrics: []
   },
@@ -161,18 +161,18 @@ export const projects = [
     gallery: [],
     links: { github: null, demo: null, report: null, video: null },
     caseStudy: {
-      problem:        "[PLACEHOLDER — What steering geometry problem were you solving?]",
-      contextOrUser:  "[PLACEHOLDER — Context: vehicle type, competition, research lab, etc.]",
+      problem: "[PLACEHOLDER — What steering geometry problem were you solving?]",
+      contextOrUser: "[PLACEHOLDER — Context: vehicle type, competition, research lab, etc.]",
       myContribution: "[PLACEHOLDER]",
-      approach:       "[PLACEHOLDER — Model, assumptions, optimization method]",
-      architecture:   "[PLACEHOLDER — Model structure, key parameters, simulation/analysis setup]",
+      approach: "[PLACEHOLDER — Model, assumptions, optimization method]",
+      architecture: "[PLACEHOLDER — Model structure, key parameters, simulation/analysis setup]",
       architectureImage: null,
       implementation: "[PLACEHOLDER]",
-      evaluation:     "[PLACEHOLDER — Validation approach, test conditions, results]",
-      results:        "[PLACEHOLDER — Verified engineering results with units and context]",
-      limitations:    "[PLACEHOLDER]",
-      learnings:      "[PLACEHOLDER]",
-      futureWork:     "[PLACEHOLDER]"
+      evaluation: "[PLACEHOLDER — Validation approach, test conditions, results]",
+      results: "[PLACEHOLDER — Verified engineering results with units and context]",
+      limitations: "[PLACEHOLDER]",
+      learnings: "[PLACEHOLDER]",
+      futureWork: "[PLACEHOLDER]"
     },
     metrics: []
   }
@@ -180,4 +180,4 @@ export const projects = [
 
 // Selectors used by Next.js pages
 export const publishedProjects = projects.filter((p) => p.published);
-export const featuredProjects  = projects.filter((p) => p.published && p.featured);
+export const featuredProjects = projects.filter((p) => p.published && p.featured);
