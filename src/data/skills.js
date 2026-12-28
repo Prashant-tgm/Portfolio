@@ -10,11 +10,19 @@ export const skillGroups = [
     title: "Programming Languages",
     dynamic: true,
     skills: [
+<<<<<<< HEAD
       { name: "Python" },
       { name: "C++", aliases: ["cpp"] },
       { name: "JavaScript", aliases: ["js"] },
       { name: "SQL" },
       { name: "MATLAB" },
+=======
+      { name: "Python",       evidenceProjects: ["eventlens", "nifty50-investment-intelligence"] },
+      { name: "C++",          evidenceProjects: ["DSA"] },
+      { name: "JavaScript",   evidenceProjects: ["Portfolio", "eventlens"] },
+      { name: "SQL",          evidenceProjects: ["eventlens"] },
+      { name: "MATLAB",       evidenceProjects: ["steering-geometry-optimization"] },
+>>>>>>> 34ffe766208d1ef5ae74b5e0284edff07a7921e8
     ],
   },
   {
