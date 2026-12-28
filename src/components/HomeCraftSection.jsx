@@ -102,8 +102,10 @@ export function HomeCraftSection() {
                     <div className="flex flex-wrap gap-2">
                       {group.skills.map((skill) => {
                         const label = skill.name ?? skill;
-                        const slug = skill.evidenceProjects?.[0];
-                        return slug && projectMap[slug] ? (
+                        const slug = skill.evidenceProjects?.find(
+                          (s) => projectMap[s]
+                        );
+                        return slug ? (
                           <Link key={label} href={`/projects/${slug}`}>
                             <Badge
                               variant="secondary"
@@ -126,10 +128,10 @@ export function HomeCraftSection() {
 
                     {/* Footer — links to first evidence project */}
                     {(() => {
-                      const firstSlug = group.skills.find(
-                        (s) => s.evidenceProjects?.[0]
-                      )?.evidenceProjects?.[0];
-                      return firstSlug && projectMap[firstSlug] ? (
+                      const firstSlug = group.skills
+                        .flatMap((s) => s.evidenceProjects ?? [])
+                        .find((s) => projectMap[s]);
+                      return firstSlug ? (
                         <div className="mt-auto border-t border-border/70 pt-3.5">
                           <Link
                             href={`/projects/${firstSlug}`}
